@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { Eye } from "./components/eye";
 import { PersonnelFile, Split } from "./components/file";
 import { NoticeDialog } from "./components/notice";
@@ -421,10 +421,12 @@ function Option({ letter, html, lang, textLang, side, dim, disabled, onPick }: O
   const arrow = letter === "A" ? "ArrowLeft" : "ArrowRight";
   const arrowKey = letter === "A" ? "←" : "→";
 
-  // Offer "read in full" only when the answer is actually cut off at this screen size.
-  useEffect(() => {
+  // Offer "read in full" only when the answer is actually cut off at this screen size. Measure once
+  // before the first paint so the link doesn't appear a frame later and push the button down.
+  useLayoutEffect(() => {
     const el = answer.current;
     if (!el) return;
+    setClipped(el.scrollHeight > el.clientHeight + 2);
     let frame = 0;
     // Measure in the next frame: reacting inside the observer callback would trip a resize loop.
     const observer = new ResizeObserver(() => {
