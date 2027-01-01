@@ -62,8 +62,10 @@ export function PersonnelFile({ summary, setTitle, lang, onRetake }: { summary: 
           <button class="button primary" onClick={onRetake}>
             {t.retake}
           </button>
-          <button class="button" onClick={copy} aria-live="polite">
-            {copied ? t.copied : t.copy}
+          {/* Both labels share one grid cell so the button keeps the wider label's width. */}
+          <button class="button swap" onClick={copy} aria-live="polite">
+            <span data-off={copied || undefined}>{t.copy}</span>
+            <span data-off={!copied || undefined}>{t.copied}</span>
           </button>
         </div>
       </div>

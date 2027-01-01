@@ -735,6 +735,17 @@
     margin-top: 28px;
   }
 
+  .button.swap {
+    display: inline-grid;
+    justify-items: center;
+    > span {
+      grid-area: 1 / 1;
+    }
+    > [data-off] {
+      visibility: hidden;
+    }
+  }
+
   .colophon {
     display: grid;
     gap: 6px;
